@@ -1,0 +1,43 @@
+﻿@{
+    ViewData["Title"] = "Running Home";
+}
+
+<div class="text-center mb-4">
+    <h1 class="display-4">Running Coach Corner</h1>
+    <p class="lead">Training smart, staying consistent, and enjoying every mile.</p>
+</div>
+
+<div class="row align-items-center mb-4">
+    <div class="col-md-6">
+        <img src="~/images/alec_running.jpg"
+             class="img-fluid rounded shadow-sm"
+             alt="Runner on a trail"
+             asp-append-version="true" />
+    </div>
+    <div class="col-md-6">
+        <img src="~/images/nike_pegs.jpg"
+             class="img-fluid rounded shadow-sm"
+             alt="Running shoes on a track"
+             asp-append-version="true" />
+    </div>
+</div>
+
+<div class="mb-4">
+    <p>
+        I love running because it is equal parts simple and challenging. You can lace up and go, but every run teaches
+        something new about pacing, patience, and mental grit. It is my favorite way to clear my head and build steady confidence.
+    </p>
+    <p>
+        Training is all about balance. Easy runs build endurance, speed work sharpens efficiency, and long runs teach
+        the body to stay relaxed when the miles add up. I track effort, stay hydrated, and prioritize recovery so I can
+        show up strong week after week.
+    </p>
+    <p>
+        The benefits go beyond fitness. Running improves energy, reduces stress, and creates a routine that makes busy
+        weeks feel more manageable. Whether you are chasing a PR or just enjoying the trail, the progress feels personal.
+    </p>
+</div>
+
+<div class="text-center">
+    <a class="btn btn-primary btn-lg" asp-controller="Home" asp-action="Calculator">Running Coaching Calculator</a>
+</div>
