@@ -1,0 +1,119 @@
+@model hobby_web_app.Models.TrainingPlanViewModel
+
+@{
+    ViewData["Title"] = "Training Plan Calculator";
+}
+
+<div class="text-center mb-4">
+    <h1 class="display-5">Training Plan Calculator</h1>
+    <p class="lead mb-0">Build a personalized race plan with run distance, pace targets, and off days.</p>
+</div>
+
+<div class="row">
+    <div class="col-lg-5 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="h5 mb-3">Plan Inputs</h2>
+
+                <form asp-action="Calculator" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="WeeksUntilRace" class="form-label"></label>
+                        <input asp-for="WeeksUntilRace" class="form-control" />
+                        <span asp-validation-for="WeeksUntilRace" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="RaceDistance" class="form-label"></label>
+                        <select asp-for="RaceDistance" class="form-select">
+                            <option>5K</option>
+                            <option>10K</option>
+                            <option>Half Marathon</option>
+                            <option>Marathon</option>
+                        </select>
+                        <span asp-validation-for="RaceDistance" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="ExperienceLevel" class="form-label"></label>
+                        <select asp-for="ExperienceLevel" class="form-select">
+                            <option>Beginner</option>
+                            <option>Intermediate</option>
+                            <option>Advanced</option>
+                        </select>
+                        <span asp-validation-for="ExperienceLevel" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="GoalTime" class="form-label"></label>
+                        <input asp-for="GoalTime" class="form-control" placeholder="Example: 1:45:00" />
+                        <div class="form-text">Accepted formats: mm:ss, hh:mm:ss, h:mm:ss</div>
+                        <span asp-validation-for="GoalTime" class="text-danger"></span>
+                    </div>
+
+                    <button class="btn btn-primary w-100" type="submit">Generate Training Plan</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        @if (!string.IsNullOrWhiteSpace(Model.PlanSummary))
+        {
+            <div class="alert alert-info" role="alert">
+                @Model.PlanSummary
+            </div>
+        }
+
+        @if (Model.Weeks.Any())
+        {
+            @foreach (var week in Model.Weeks)
+            {
+                <div class="card mb-3 shadow-sm">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span><strong>Week @week.WeekNumber</strong> - @week.Focus</span>
+                        <span>@week.TotalMileage.ToString("0.0") mi</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-striped table-sm mb-0">
+                            <thead>
+                            <tr>
+                                <th scope="col">Day</th>
+                                <th scope="col">Session</th>
+                                <th scope="col">Distance</th>
+                                <th scope="col">Pace Target (min/mi)</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            @foreach (var day in week.Days)
+                            {
+                                <tr>
+                                    <td>@day.Day</td>
+                                    <td>@day.SessionType</td>
+                                    <td>@(day.DistanceMiles.HasValue ? $"{day.DistanceMiles.Value:0.0} mi" : "Off")</td>
+                                    <td>@day.PaceTarget</td>
+                                </tr>
+                            }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <p class="mb-0">Enter your race details and goal time, then click <strong>Generate Training Plan</strong>.</p>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
